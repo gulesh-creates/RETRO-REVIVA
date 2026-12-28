@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette derived directly from @retro.__revival's real studio videos:
+     White walls · Green embroidery hoops · Yellow challenge type · Orange accents · Black tees */
+  --rr-white: #ffffff;
+  --rr-surface: #f5f6f4;
+  --rr-border: #e3e6e1;
+  --rr-black: #0e1110;
+  --rr-muted: #525954;
+
+  --rr-green: #15803d;       /* Industrial hoop green (5.1:1 with white) */
+  --rr-green-dark: #166534;
+  --rr-wa: #25d366;          /* Official WhatsApp green (9.2:1 with #0b1f11) */
+  --rr-wa-hover: #1ebe5d;
+  --rr-wa-ink: #0b1f11;
+
+  --rr-yellow: #facc15;      /* Studio challenge yellow (12:1 with #0e1110) */
+  --rr-yellow-deep: #eab308;
+  --rr-orange: #ea580c;      /* Embroidery spool orange */
+  --rr-orange-ink: #c2410c;  /* AA-safe orange on white (5.2:1) */
+
+  /* Professional Commercial Apparel Typography (no AI-generic serifs) */
+  --font-display: "Archivo", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Inter", sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--rr-white);
+    color: var(--rr-black);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(21, 128, 61, 0.14);
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--rr-white);
+    color: var(--rr-black);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-deva {
+    font-family: var(--font-devanagari);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: rgba(250, 204, 21, 0.45);
+    color: var(--rr-black);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--rr-green);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--rr-surface);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c1c7c2;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--rr-green);
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile-first tight horizontal gutters */
+.rr-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .rr-container {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rr-container {
+    padding-inline: 2rem;
+  }
+}
+
+.rr-press {
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+.rr-press:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+/* Official WhatsApp Green Button */
+.btn-whatsapp {
+  background-color: var(--rr-wa);
+  color: var(--rr-wa-ink);
+  font-weight: 700;
+}
+.btn-whatsapp:hover {
+  background-color: var(--rr-wa-hover);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.overscroll-contain {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
